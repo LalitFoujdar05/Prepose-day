@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine Forever, Pumpkin?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #f5f5f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header with Proposal Question */
+        .proposal-header {
+            text-align: center;
+            padding: 60px 0 40px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            color: #ff6b8b;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(255, 107, 139, 0.5);
+            line-height: 1.2;
+        }
+        
+        .special-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5.5rem;
+            color: #ffd166;
+            text-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            color: #a9d6e5;
+            margin-top: 20px;
+            font-weight: 300;
+        }
+        
+        /* Heart animation */
+        .heart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 40px auto;
+            animation: pulse 2s infinite;
+        }
+        
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 180px;
+            color: #ff6b8b;
+            text-shadow: 0 0 30px rgba(255, 107, 139, 0.7);
+        }
+        
+        .heart-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            height: 220px;
+            border: 3px solid #ffd166;
+            border-radius: 50%;
+            animation: ringPulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes ringPulse {
+            0% { 
+                width: 220px; 
+                height: 220px; 
+                opacity: 1;
+            }
+            100% { 
+                width: 300px; 
+                height: 300px; 
+                opacity: 0;
+            }
+        }
+        
+        /* Message Section */
+        .message-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 60px auto;
+            max-width: 900px;
+            border: 1px solid rgba(255, 107, 139, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            z-index: 5;
+        }
+        
+        .message-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b8b, #ffd166, #06d6a0);
+        }
+        
+        h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ffd166;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .proposal-message {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .highlight {
+            color: #ffd166;
+            font-weight: 600;
+        }
+        
+        /* Photo/Placeholder */
+        .couple-placeholder {
+            width: 250px;
+            height: 250px;
+            margin: 40px auto;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.2), rgba(6, 214, 160, 0.2));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border: 5px solid rgba(255, 209, 102, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .couple-placeholder::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="40" r="15" fill="%23ff6b8b"/><circle cx="30" cy="40" r="12" fill="%2306d6a0"/><path d="M30,60 Q50,80 70,60" stroke="%23ffd166" stroke-width="3" fill="none"/></svg>') no-repeat center;
+            background-size: 70%;
+            opacity: 0.7;
+        }
+        
+        .placeholder-text {
+            position: absolute;
+            bottom: 20px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ffd166;
+            z-index: 2;
+        }
+        
+        /* Proposal Buttons */
+        .proposal-actions {
+            text-align: center;
+            margin: 60px 0;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .proposal-question {
+            font-size: 2.2rem;
+            color: #a9d6e5;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .proposal-btn {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .yes-btn {
+            background: linear-gradient(135deg, #06d6a0, #118ab2);
+            color: white;
+        }
+        
+        .yes-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(6, 214, 160, 0.4);
+        }
+        
+        .no-btn {
+            background: linear-gradient(135deg, #ff6b8b, #ef476f);
+            color: white;
+        }
+        
+        .no-btn:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(255, 107, 139, 0.4);
+        }
+        
+        .btn-icon {
+            font-size: 1.5rem;
+        }
+        
+        /* Response Messages */
+        .response-message {
+            display: none;
+            text-align: center;
+            margin-top: 50px;
+            padding: 40px;
+            border-radius: 25px;
+            animation: fadeIn 1s;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        #yesResponse {
+            background: linear-gradient(135deg, rgba(6, 214, 160, 0.15), rgba(17, 138, 178, 0.15));
+            border: 2px solid rgba(6, 214, 160, 0.5);
+        }
+        
+        #noResponse {
+            background: linear-gradient(135deg, rgba(255, 107, 139, 0.15), rgba(239, 71, 111, 0.15));
+            border: 2px solid rgba(255, 107, 139, 0.5);
+        }
+        
+        .response-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        #yesResponse .response-title {
+            color: #06d6a0;
+        }
+        
+        #noResponse .response-title {
+            color: #ff6b8b;
+        }
+        
+        .response-text {
+            font-size: 1.6rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        
+        /* Memory Timeline */
+        .memories-section {
+            margin: 80px auto;
+            max-width: 1000px;
+        }
+        
+        .memories-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            text-align: center;
+            color: #ffd166;
+            margin-bottom: 50px;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: linear-gradient(to bottom, #ff6b8b, #06d6a0);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 3px;
+        }
+        
+        .memory-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+            margin-bottom: 50px;
+        }
+        
+        .memory-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .memory-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .memory-content {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            border-left: 5px solid #ffd166;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .memory-title {
+            font-size: 1.5rem;
+            color: #ffd166;
+            margin-bottom: 10px;
+        }
+        
+        .memory-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.1);
+            font-size: 24px;
+            animation: floatAround 20s infinite linear;
+        }
+        
+        @keyframes floatAround {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(100px, 100px) rotate(90deg);
+            }
+            50% {
+                transform: translate(50px, 200px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-50px, 100px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #a9d6e5;
+            font-size: 1rem;
+            position: relative;
+            z-index: 5;
+        }
+        
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffd166;
+            margin-top: 10px;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes confettiRain {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            .special-name {
+                font-size: 4.5rem;
+            }
+            
+            .tagline {
+                font-size: 1.5rem;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .memory-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .memory-item:nth-child(even) {
+                left: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .special-name {
+                font-size: 3.5rem;
+            }
+            
+            .message-section {
+                padding: 30px 20px;
+            }
+            
+            .proposal-btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+            }
+            
+            .button-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <!-- Proposal Header -->
+        <header class="proposal-header">
+            <h1>Will You Make Me The Happiest Person, <span class="special-name">Pumpkin</span>?</h1>
+            <p class="tagline">This Propose Day, I'm asking the most important question of my life</p>
+            
+            <div class="heart-container">
+                <div class="heart-ring"></div>
+                <div class="heart">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Love Message -->
+        <section class="message-section">
+            <h2>My Dearest Pumpkin,</h2>
+            <div class="proposal-message">
+                <p>From the moment you came into my life, everything changed. You brought light to my darkest days, joy to my ordinary moments, and meaning to my existence.</p>
+                
+                <p>Every day with you feels like a blessing I don't deserve. Your smile is my sunrise, your laughter is my favorite melody, and your love is the greatest gift I've ever received.</p>
+                
+                <p>You are my best friend, my confidant, my partner in crime, and the love of my life. With you, I've discovered a happiness I never knew was possible.</p>
+                
+                <p>So today, on Propose Day, I'm asking you with all my heart and soul...</p>
+            </div>
+            
+            <div class="couple-placeholder">
+                <div class="placeholder-text">You & Me</div>
+            </div>
+            
+            <p class="proposal-message">
+                <span class="highlight">Pumpkin</span>, will you do me the incredible honor of being my forever? Will you continue this beautiful journey with me, creating endless memories, facing challenges together, and building a future filled with love and laughter?
+            </p>
+        </section>
+        
+        <!-- Proposal Actions -->
+        <section class="proposal-actions">
+            <p class="proposal-question">So, my beautiful Pumpkin, what do you say?</p>
+            
+            <div class="button-container">
+                <button class="proposal-btn yes-btn" id="yesBtn">
+                    <i class="fas fa-heart btn-icon"></i> YES! A Thousand Times YES!
+                </button>
+                <button class="proposal-btn no-btn" id="noBtn">
+                    <i class="fas fa-times-circle btn-icon"></i> No, I'm sorry
+                </button>
+            </div>
+            
+            <!-- Yes Response -->
+            <div class="response-message" id="yesResponse">
+                <h3 class="response-title">Oh My Love! You've Made Me So Happy!</h3>
+                <p class="response-text">I can't believe this is happening! You've said YES! This is the best moment of my life, Pumpkin. I promise to cherish you, respect you, support you, and love you more with each passing day. You are my everything, and I can't wait to spend forever with you.</p>
+                <p class="response-text">From this day forward, my heart is officially yours. I love you more than words can express, and I'm so excited for our beautiful future together!</p>
+                <div style="font-size: 4rem; color: #06d6a0; margin-top: 20px;">
+                    <i class="fas fa-heart"></i> <i class="fas fa-heart"></i> <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            
+            <!-- No Response -->
+            <div class="response-message" id="noResponse">
+                <h3 class="response-title">I Understand, My Love</h3>
+                <p class="response-text">While my heart aches at this moment, I respect your decision completely. My love for you is unconditional, and that means wanting what's best for you, even if it's not me.</p>
+                <p class="response-text">I will always cherish the moments we've shared, the laughter we've enjoyed, and the love I've felt for you. You will always hold a special place in my heart, Pumpkin.</p>
+                <p class="response-text">Thank you for being honest with me. I wish you nothing but happiness, today and always.</p>
+            </div>
+        </section>
+        
+        <!-- Memories Timeline -->
+        <section class="memories-section">
+            <h3 class="memories-title">Our Beautiful Journey Together</h3>
+            
+            <div class="timeline">
+                <div class="memory-item">
+                    <div class="memory-content">
+                        <h4 class="memory-title">The First Time We Met</h4>
+                        <p class="memory-text">I still remember how my heart skipped a beat when I first saw you. That moment changed everything for me.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-content">
+                        <h4 class="memory-title">Our First Laugh Together</h4>
+                        <p class="memory-text">That day I knew I wanted to hear your laughter for the rest of my life. It's the most beautiful sound in the world.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-content">
+                        <h4 class="memory-title">When I Realized I Loved You</h4>
+                        <p class="memory-text">It wasn't one big moment, but a thousand little ones that made me realize I had fallen completely in love with you.</p>
+                    </div>
+                </div>
+                
+                <div class="memory-item">
+                    <div class="memory-content">
+                        <h4 class="memory-title">Our Future Together</h4>
+                        <p class="memory-text">I dream of building a life with you - sharing mornings, facing challenges, growing old together, and loving each other more each day.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer>
+            <p>Created with all the love in my heart for the incredible woman who means everything to me</p>
+            <p class="signature">Forever Yours</p>
+            <p style="margin-top: 20px;">Propose Day 2024</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating elements
+        function createFloatingElements() {
+            const containe
